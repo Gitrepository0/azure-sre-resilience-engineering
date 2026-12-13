@@ -1,0 +1,20 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: aks-api-slo-burnrate
+spec:
+  groups:
+    - name: slo-error-budget
+      rules:
+        - alert: HighErrorBudgetBurnRate
+          expr: |
+            (
+              sum(rate(http_requests_total{status=~"5.."}[5m]))
+              /
+              sum(rate(http_requests_total[5m]))
+            ) > (14.4 * (1 - 0.999))
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Fast error budget burn detected (>14.4x)"

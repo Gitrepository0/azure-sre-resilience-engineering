@@ -1,0 +1,22 @@
+{
+  "name": "aks-zone-failover-chaos",
+  "description": "Simulates Availability Zone 1 outage to validate AKS pod rescheduling and Front Door failover.",
+  "steps": [
+    {
+      "name": "Step1-SimulateAZOutage",
+      "branches": [
+        {
+          "name": "FaultInjection",
+          "actions": [
+            {
+              "type": "continuous",
+              "name": "urn:csci:microsoft:networkSecurityGroup:securityRule/1.0",
+              "duration": "PT10M",
+              "parameters": { "action": "DenyAllInbound" }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
